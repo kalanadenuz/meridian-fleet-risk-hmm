@@ -1,34 +1,23 @@
 # Meridian — Autonomous Fleet Driver Risk Assessment
 
-A standalone, production-grade upgrade of **Lab 04** (*Complex Systems and Agent Technology*). Combines **all three course technologies** from `L5` and `L6A`: **RDF Ontology (`rdflib`)**, **Hidden Markov Models (`hmmlearn`)**, and **Mesa 3.5 Multi-Agent Simulation** — applied to Dr. Vidanage's driver-intent risk assessment use case (`Calm`, `Distracted`, `Aggressive`).
+Meridian integrates **RDF/RDFS ontologies (`rdflib`)**, **Hidden Markov Models (`hmmlearn`)**, and **Mesa 3.5** multi-agent simulation to infer latent driver states (`Calm`, `Distracted`, `Aggressive`) from noisy vehicle telematics and dispatch ontology-mapped safety interventions.
 
-## Bugs Fixed from the Lecture Notebook (`L6A`)
+## Key Engineering Highlights
 
-1. **Mesa 3.x compatibility:** Replaced removed `mesa.time.RandomActivation` and old `Agent(unique_id, model)` calls with Mesa 3.5 `super().__init__(rng=seed)` and `Agent(model)`.
-2. **Full-sequence Viterbi decoding:** Replaced single-observation decoding (`np.array([[obs_idx]])`) with full per-vehicle sequence Viterbi + forward-backward posterior probabilities (`predict_proba`), benchmarked side-by-side in the UI.
-3. **Deterministic RDF ordering:** Added explicit `ex:stateIndex` and `ex:obsIndex` literals so HMM matrix rows and columns never shuffle when queried from `rdflib`.
+- **Full-Sequence Viterbi vs. Memoryless Baseline:** Compares full per-vehicle sequence decoding with forward-backward posteriors (`predict_proba`) against single-observation decoding, demonstrating measurable accuracy gains (`+1.7%` to `+9.0%`) across highway, urban, and adverse-weather scenarios.
+- **Deterministic Ontology Indexing:** Stores explicit `ex:stateIndex` and `ex:obsIndex` literals in RDF so HMM transition and emission matrices remain strictly aligned with ontology entities.
+- **Closed-Loop Semantic Persistence:** `SafetyMonitorAgent` maps inferred states to intervention playbooks (`PassiveMonitor`, `CabinAudioAlert`, `SupervisorDispatch`) and writes inferred states and confidence scores back into the live RDF graph.
+- **Interactive Diagnostics:** Per-vehicle 3-track state timeline (`Ground truth`, `Full Viterbi`, `Single-obs`), posterior confidence curves, transition/emission matrices, and downloadable Turtle (`.ttl`) graph export.
 
-## Architecture
-
-- `VehicleAgent`s transition secretly across latent driver states (`Calm`, `Distracted`, `Aggressive`) and emit noisy telematics observations (`SmoothDriving`, `SuddenBraking`, `HarshCornering`, `Speeding`).
-- `SafetyMonitorAgent` runs full-sequence Viterbi decoding + posterior confidence estimation and persists inferred states back into the RDF graph.
-- Ontology playbooks automatically map states to interventions (`PassiveMonitor`, `CabinAudioAlert`, `SupervisorDispatch`).
-
-## Run Locally
+## Quickstart
 
 ```bash
-cd fleet-risk-hmm
-uv venv .venv && source .venv/bin/activate
-uv pip install -r requirements.txt
-
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 pytest -v
 streamlit run app.py
 ```
 
-## Deploy Live Free (Streamlit Community Cloud)
+## Deployment
 
-Zero LLM API keys required — runs deterministically and costs $0 to host:
-
-1. Push `fleet-risk-hmm/` to a public GitHub repository.
-2. Open [share.streamlit.io](https://share.streamlit.io), pick the repo, and set **Main file path** to `app.py`.
-3. Click **Deploy**.
+Zero external API keys required. Deploy directly on Streamlit Community Cloud with **Main file path** set to `app.py`, or build the included `Dockerfile`.

@@ -282,10 +282,10 @@ st.markdown(
   <div class="s-kpi">
     <div class="s-kpi-label">Full-sequence Viterbi</div>
     <div class="s-kpi-value">{metrics['viterbi_accuracy_pct']:.1f}%</div>
-    <div class="s-kpi-meta">{gain_sign}{gain:.1f}% vs single-obs baseline</div>
+    <div class="s-kpi-meta">{gain_sign}{gain:.1f}% vs memoryless baseline</div>
   </div>
   <div class="s-kpi">
-    <div class="s-kpi-label">Single-obs (Lab 04)</div>
+    <div class="s-kpi-label">Single-obs baseline</div>
     <div class="s-kpi-value">{metrics['single_obs_accuracy_pct']:.1f}%</div>
     <div class="s-kpi-meta">No temporal history</div>
   </div>
