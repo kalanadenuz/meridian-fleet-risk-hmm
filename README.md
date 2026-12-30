@@ -2,6 +2,10 @@
 
 Meridian integrates **RDF/RDFS ontologies (`rdflib`)**, **Hidden Markov Models (`hmmlearn`)**, and **Mesa 3.5** multi-agent simulation to infer latent driver states (`Calm`, `Distracted`, `Aggressive`) from noisy vehicle telematics and dispatch ontology-mapped safety interventions.
 
+## Architecture
+
+![Meridian Architecture](assets/architecture.png)
+
 ## Key Engineering Highlights
 
 - **Full-Sequence Viterbi vs. Memoryless Baseline:** Compares full per-vehicle sequence decoding with forward-backward posteriors (`predict_proba`) against single-observation decoding, demonstrating measurable accuracy gains (`+1.7%` to `+9.0%`) across highway, urban, and adverse-weather scenarios.
